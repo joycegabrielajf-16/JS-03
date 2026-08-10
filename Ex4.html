@@ -56,6 +56,13 @@
             background: #f8d7da;
             color: #dc3545;
         }
+        .status {
+            font-size: 1rem;
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
         h1 { color: #1a1a2e; }
     </style>
 </head>
@@ -66,12 +73,13 @@
         <div class="info">Altura: <span class="dado" id="alturaInfo"></span> m</div>
         <div class="resultado-imc" id="imcValor">--</div>
         <div class="classificacao" id="classificacao"></div>
+        <div class="status" id="status"></div> <span class="alteracao"><!-- DESAFIO EXTRA --></span>
     </div>
 
     <script>
-        // ✏️ MODIFIQUE OS VALORES DAS VARIÁVEIS ABAIXO
-        let peso = 70;
-        let altura = 1.65;
+        // Valores modificados conforme solicitado
+        let peso = 70; // mantido
+        let altura = 1.65; // ALTERADO: era 1.75, agora é 1.65
 
         // Cálculo do IMC
         let imc = peso / (altura * altura);
@@ -81,6 +89,9 @@
                            imc < 25 ? "Peso normal" :
                            imc < 30 ? "Sobrepeso" :
                            "Obesidade";
+
+        // Classificação Normal/Fora do normal (DESAFIO EXTRA)
+        let status = (imc >= 18.5 && imc <= 24.9) ? "✅ Normal" : "⚠️ Fora do normal"; // DESAFIO EXTRA: operador ternário
 
         // Exibe os dados
         document.getElementById("pesoInfo").textContent = peso;
@@ -97,6 +108,9 @@
         } else {
             classDiv.className = "classificacao perigo";
         }
+
+        // Exibe o status (DESAFIO EXTRA)
+        document.getElementById("status").textContent = "Status: " + status; // DESAFIO EXTRA
     </script>
 </body>
 </html>

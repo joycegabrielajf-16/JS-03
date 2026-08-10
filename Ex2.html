@@ -53,12 +53,13 @@
         <div class="resultado" id="comp3"></div>
         <div class="resultado" id="comp4"></div>
         <div class="resultado" id="comp5"></div>
+        <div class="resultado" id="comp6"></div> <span class="alteracao"><!-- DESAFIO EXTRA --></span>
     </div>
 
     <script>
-        // ✏️ MODIFIQUE OS VALORES DAS VARIÁVEIS ABAIXO
-        let a = 15;
-        let b = 10;
+        // Valores modificados conforme solicitado
+        let a = 15; // ALTERADO: era 10, agora é 15
+        let b = 10; // ALTERADO: era 5, agora é 10
 
         // Comparações usando operadores de comparação
         let igual = a == b;
@@ -66,6 +67,7 @@
         let maior = a > b;
         let maiorIgual = a >= b;
         let menor = a < b;
+        let diferenteEstrito = a !== b; // DESAFIO EXTRA: operador !==
 
         // Função para exibir o resultado formatado
         function exibir(id, operador, resultado) {
@@ -83,6 +85,7 @@
         exibir("comp3", "a > b", maior);
         exibir("comp4", "a >= b", maiorIgual);
         exibir("comp5", "a < b", menor);
+        exibir("comp6", "a !== b", diferenteEstrito); // DESAFIO EXTRA
     </script>
 </body>
 </html>

@@ -56,20 +56,23 @@
         <h1>🚦 Validador de Acesso</h1>
         <div class="info">Idade: <span class="dado" id="idadeInfo"></span></div>
         <div class="info">Possui Carteira: <span class="dado" id="carteiraInfo"></span></div>
+        <div class="info">Autorização Especial: <span class="dado" id="autorizacaoInfo"></span></div> <span class="alteracao"><!-- DESAFIO EXTRA --></span>
         <div class="resultado" id="resultadoAcesso"></div>
     </div>
 
     <script>
-        // ✏️ MODIFIQUE AS VARIÁVEIS ABAIXO
-        let idade = 17;
+        // Valores modificados conforme solicitado
+        let idade = 17; // ALTERADO: era 18, agora é 17
         let temCarteira = true;
+        let autorizacaoEspecial = false; // DESAFIO EXTRA: variável para OR (||)
 
-        // Verifica se pode dirigir (AND - &&)
-        let podeDirigir = idade >= 18 && temCarteira;
+        // Verifica se pode dirigir (AND - &&) e (OR - ||)
+        let podeDirigir = (idade >= 18 && temCarteira) || autorizacaoEspecial; // DESAFIO EXTRA: operador ||
 
         // Exibe as informações
         document.getElementById("idadeInfo").textContent = idade;
         document.getElementById("carteiraInfo").textContent = temCarteira ? "Sim" : "Não";
+        document.getElementById("autorizacaoInfo").textContent = autorizacaoEspecial ? "Sim" : "Não"; // DESAFIO EXTRA
 
         // Exibe o resultado
         let resultadoDiv = document.getElementById("resultadoAcesso");

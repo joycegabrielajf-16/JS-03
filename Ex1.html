@@ -56,24 +56,29 @@
         <div class="resultado">
             <span class="operacao">Divisão:</span> <span class="valor" id="divisao"></span>
         </div>
+        <div class="resultado">
+            <span class="operacao">Resto:</span> <span class="valor" id="resto"></span> <span class="alteracao"><!-- DESAFIO EXTRA --></span>
+        </div>
     </div>
 
     <script>
-        // ✏️ MODIFIQUE OS VALORES DAS VARIÁVEIS ABAIXO
-        let num1 = 20;
-        let num2 = 6;
+        // Valores modificados conforme solicitado
+        let num1 = 20; // ALTERADO: era 10, agora é 20
+        let num2 = 6;  // ALTERADO: era 3, agora é 6
 
         // Cálculos usando operadores aritméticos
         let soma = num1 + num2;
         let subtracao = num1 - num2;
         let multiplicacao = num1 * num2;
         let divisao = num1 / num2;
+        let resto = num1 % num2; // DESAFIO EXTRA: operador %
 
         // Exibe os resultados
         document.getElementById("soma").textContent = soma;
         document.getElementById("subtracao").textContent = subtracao;
         document.getElementById("multiplicacao").textContent = multiplicacao;
         document.getElementById("divisao").textContent = divisao;
+        document.getElementById("resto").textContent = resto; // DESAFIO EXTRA
     </script>
 </body>
 </html>
