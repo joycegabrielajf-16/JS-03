@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://almeida-cma.github.io/js03/atividades.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛠️ Atividades Práticas - TEMA 3</title>
+    <style>
+        /* ============================================================
+           ESTILOS GERAIS
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #1a1a2e;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #f7971e;
+            margin-bottom: 15px;
+            border-left: 5px solid #f7971e;
+            padding-left: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card h3 {
+            color: #b8860b;
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        /* ============================================================
+           DESTAQUES
+           ============================================================ */
+        .highlight-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .highlight-box.yellow {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight-box.blue {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .highlight-box.green {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .highlight-box.orange {
+            background: #ffe5cc;
+            border-left: 4px solid #fd7e14;
+        }
+
+        .highlight-box.red {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .highlight-box.purple {
+            background: #e8d5f5;
+            border-left: 4px solid #6f42c1;
+        }
+
+        /* ============================================================
+           ATIVIDADES
+           ============================================================ */
+        .atividade {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s;
+        }
+
+        .atividade:hover {
+            border-color: #f7971e;
+        }
+
+        .atividade .numero {
+            display: inline-block;
+            background: #f7971e;
+            color: #1a1a2e;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .atividade .titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            display: inline-block;
+        }
+
+        .atividade .enunciado {
+            margin: 12px 0;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #f7971e;
+        }
+
+        .atividade .enunciado code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .atividade .exemplo-codigo {
+            background: #1a1a2e;
+            color: #e8edf5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+
+        .atividade .exemplo-codigo .comment {
+            color: #6cffb0;
+            font-style: italic;
+        }
+
+        .atividade .exemplo-codigo .keyword {
+            color: #f7c948;
+        }
+
+        .atividade .exemplo-codigo .string {
+            color: #ff6b6b;
+        }
+
+        .atividade .exemplo-codigo .number {
+            color: #f7c948;
+        }
+
+        .atividade .exemplo-codigo .operator {
+            color: #ff6b6b;
+        }
+
+        .atividade .exemplo-codigo .function {
+            color: #6cffb0;
+        }
+
+        .atividade .saida-esperada {
+            background: #d4edda;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .atividade .saida-esperada strong {
+            color: #1e7e34;
+        }
+
+        /* ============================================================
+           CAMPO DE RESPOSTA
+           ============================================================ */
+        .campo-resposta {
+            margin: 12px 0;
+        }
+
+        .campo-resposta label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .campo-resposta textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 60px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .campo-resposta textarea:focus {
+            outline: none;
+            border-color: #f7971e;
+            box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.2);
+        }
+
+        .campo-resposta textarea.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .campo-resposta textarea.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .campo-resposta textarea.disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* ============================================================
+           BOTÕES
+           ============================================================ */
+        .btn {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            margin: 4px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(247, 151, 30, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        /* ============================================================
+           RESULTADO
+           ============================================================ */
+        .resultado-item {
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .resultado-item.correct {
+            color: #28a745;
+        }
+
+        .resultado-item.wrong {
+            color: #dc3545;
+        }
+
+        .resultado-item .sugestao {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-left: 20px;
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #f7971e;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f7971e;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f7971e;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-top:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+        @media (max-width: 768px) {
+            .card {
+                padding: 18px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .header {
+                padding: 20px;
+            }
+            .atividade {
+                padding: 15px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-group .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .badge {
+                font-size: 0.65rem;
+                padding: 3px 10px;
+            }
+            .atividade .exemplo-codigo {
+                font-size: 0.7rem;
+                padding: 10px;
+            }
+            .campo-resposta textarea {
+                font-size: 0.75rem;
+                min-height: 50px;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body {
+                background: white !important;
+                padding: 10px !important;
+            }
+            .container {
+                max-width: 100% !important;
+            }
+            .btn-top {
+                display: none !important;
+            }
+            .highlight-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .atividade {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #ddd;
+            }
+            .atividade .exemplo-codigo {
+                background: #f5f5f5;
+                color: #1a1a2e;
+            }
+            .atividade .exemplo-codigo .comment {
+                color: #28a745;
+            }
+            .atividade .exemplo-codigo .keyword {
+                color: #f7971e;
+            }
+            .atividade .exemplo-codigo .string {
+                color: #dc3545;
+            }
+            .atividade .exemplo-codigo .number {
+                color: #f7971e;
+            }
+            .atividade .exemplo-codigo .operator {
+                color: #dc3545;
+            }
+            .atividade .exemplo-codigo .function {
+                color: #17a2b8;
+            }
+            .campo-resposta textarea {
+                border: 1px solid #ddd !important;
+            }
+            .campo-resposta textarea.correct {
+                background: #d4edda !important;
+            }
+            .campo-resposta textarea.wrong {
+                background: #f8d7da !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <div class="header">
+            <h1>🛠️ Atividades Práticas - TEMA <span>3</span></h1>
+            <p>Operadores em JavaScript</p>
+            <div class="badge-group">
+                <span class="badge">📝 5 atividades</span>
+                <span class="badge">💻 OneCompiler</span>
+                <span class="badge">🎯 Prática com operadores</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        INTRODUÇÃO
+        ============================================================ -->
+        <div class="card no-print">
+            <h2>📖 Instruções</h2>
+            <p>Para cada atividade:</p>
+            <ol style="margin: 10px 0 10px 25px; color: #2c3e50; line-height: 1.8;">
+                <li>Leia o <strong>enunciado</strong> com atenção</li>
+                <li>Clique em <strong>"Abrir no OneCompiler"</strong> para escrever seu código</li>
+                <li>Execute o código e copie a <strong>saída do console</strong></li>
+                <li>Cole a saída no campo <strong>"Sua resposta"</strong></li>
+                <li>Clique em <strong>"Verificar"</strong> para corrigir</li>
+            </ol>
+            <div class="highlight-box yellow">
+                💡 <strong>DICA:</strong> Use <code>console.log()</code> para exibir os resultados no console do OneCompiler!
+            </div>
+        </div>
+
+        <!-- ============================================================
+        ATIVIDADE 1
+        ============================================================ -->
+        <div class="card">
+            <h2>📝 Atividades</h2>
+
+            <!-- ATIVIDADE 1 -->
+            <div class="atividade" id="atv1">
+                <div>
+                    <span class="numero">1</span>
+                    <span class="titulo">Operadores Aritméticos</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Declare duas variáveis <code>a = 15</code> e <code>b = 4</code>.</p>
+                    <p>Calcule e exiba:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Soma: <code>a + b</code></li>
+                        <li>Subtração: <code>a - b</code></li>
+                        <li>Multiplicação: <code>a * b</code></li>
+                        <li>Divisão: <code>a / b</code></li>
+                        <li>Resto da divisão: <code>a % b</code></li>
+                        <li>Potência: <code>a ** b</code></li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv1&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    Soma: 19<br>
+                    Subtração: 11<br>
+                    Multiplicação: 60<br>
+                    Divisão: 3.75<br>
+                    Resto: 3<br>
+                    Potência: 50625
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta1" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(1)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(1)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback1" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "Soma: 19" - Correta</div><div class="resultado-item correct">✅ Linha 2: "Subtração: 11" - Correta</div><div class="resultado-item correct">✅ Linha 3: "Multiplicação: 60" - Correta</div><div class="resultado-item correct">✅ Linha 4: "Divisão: 3.75" - Correta</div><div class="resultado-item correct">✅ Linha 5: "Resto: 3" - Correta</div><div class="resultado-item correct">✅ Linha 6: "Potência: 50625" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                Soma: 19
+Subtração: 11
+Multiplicação: 60
+Divisão: 3.75
+Resto: 3
+Potência: 50625
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 2 -->
+            <div class="atividade" id="atv2">
+                <div>
+                    <span class="numero">2</span>
+                    <span class="titulo">Operadores de Comparação</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Declare as variáveis <code>x = 10</code>, <code>y = 5</code> e <code>z = "10"</code>.</p>
+                    <p>Compare e exiba o resultado das seguintes operações:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li><code>x == y</code> (igualdade)</li>
+                        <li><code>x === z</code> (igualdade estrita)</li>
+                        <li><code>x != y</code> (diferença)</li>
+                        <li><code>x &gt; y</code> (maior que)</li>
+                        <li><code>x &gt;= y</code> (maior ou igual)</li>
+                        <li><code>x &lt; y</code> (menor que)</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv2&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    x == y → false<br>
+                    x === z → false<br>
+                    x != y → true<br>
+                    x &gt; y → true<br>
+                    x &gt;= y → true<br>
+                    x &lt; y → false
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta2" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(2)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(2)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback2" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "x == y → false" - Correta</div><div class="resultado-item correct">✅ Linha 2: "x === z → false" - Correta</div><div class="resultado-item correct">✅ Linha 3: "x != y → true" - Correta</div><div class="resultado-item correct">✅ Linha 4: "x &gt; y → true" - Correta</div><div class="resultado-item correct">✅ Linha 5: "x &gt;= y → true" - Correta</div><div class="resultado-item correct">✅ Linha 6: "x &lt; y → false" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                x == y → false
+x === z → false
+x != y → true
+x &gt; y → true
+x &gt;= y → true
+x &lt; y → false
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 3 -->
+            <div class="atividade" id="atv3">
+                <div>
+                    <span class="numero">3</span>
+                    <span class="titulo">Operadores Lógicos</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Declare as variáveis <code>a = true</code>, <code>b = false</code>, <code>c = true</code>.</p>
+                    <p>Calcule e exiba o resultado de:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li><code>a &amp;&amp; b</code> (AND)</li>
+                        <li><code>a &amp;&amp; c</code> (AND)</li>
+                        <li><code>a || b</code> (OR)</li>
+                        <li><code>b || c</code> (OR)</li>
+                        <li><code>!a</code> (NOT)</li>
+                        <li><code>!b</code> (NOT)</li>
+                    </ul>
+
+                    <div class="exemplo-codigo">
+                        <span class="comment">// Dica: estrutura básica</span>
+                        <span class="keyword">let</span> a <span class="operator">=</span> <span class="keyword">true</span>;
+                        <span class="keyword">let</span> b <span class="operator">=</span> <span class="keyword">false</span>;
+                        <span class="keyword">let</span> c <span class="operator">=</span> <span class="keyword">true</span>;
+
+                        <span class="function">console</span>.<span class="function">log</span>(<span class="string">"a &amp;&amp; b ="</span>, a <span class="operator">&amp;&amp;</span> b);
+                    </div>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv3&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    a &amp;&amp; b → false<br>
+                    a &amp;&amp; c → true<br>
+                    a || b → true<br>
+                    b || c → true<br>
+                    !a → false<br>
+                    !b → true
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta3" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(3)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(3)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback3" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "a &amp;&amp; b → false" - Correta</div><div class="resultado-item correct">✅ Linha 2: "a &amp;&amp; c → true" - Correta</div><div class="resultado-item correct">✅ Linha 3: "a || b → true" - Correta</div><div class="resultado-item correct">✅ Linha 4: "b || c → true" - Correta</div><div class="resultado-item correct">✅ Linha 5: "!a → false" - Correta</div><div class="resultado-item correct">✅ Linha 6: "!b → true" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                a &amp;&amp; b → false
+a &amp;&amp; c → true
+a || b → true
+b || c → true
+!a → false
+!b → true
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 4 -->
+            <div class="atividade" id="atv4">
+                <div>
+                    <span class="numero">4</span>
+                    <span class="titulo">Operador Ternário</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Use o operador ternário para verificar se uma pessoa pode votar.</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Declare a variável <code>idade = 17</code></li>
+                        <li>Use o operador ternário para atribuir à variável <code>podeVotar</code>:</li>
+                        <li><code>"Pode votar"</code> se idade &gt;= 16</li>
+                        <li><code>"Não pode votar"</code> caso contrário</li>
+                    </ul>
+                    <p>Exiba o resultado.</p>
+
+                    <div class="exemplo-codigo">
+                        <span class="comment">// Dica: sintaxe do operador ternário</span>
+                        <span class="keyword">let</span> idade <span class="operator">=</span> <span class="number">17</span>;
+                        <span class="keyword">let</span> podeVotar <span class="operator">=</span> idade <span class="operator">&gt;=</span> <span class="number">16</span> <span class="operator">?</span> <span class="string">"Pode votar"</span> <span class="operator">:</span> <span class="string">"Não pode votar"</span>;
+                        <span class="function">console</span>.<span class="function">log</span>(podeVotar);
+                    </div>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv4&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    Pode votar
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta4" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(4)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(4)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback4" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "Pode votar" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                Pode votar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 5 -->
+            <div class="atividade" id="atv5">
+                <div>
+                    <span class="numero">5</span>
+                    <span class="titulo">Precedência de Operadores</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Calcule o valor das seguintes expressões usando a precedência correta:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li><code>10 + 5 * 2</code></li>
+                        <li><code>(10 + 5) * 2</code></li>
+                        <li><code>20 / 4 + 3</code></li>
+                        <li><code>20 / (4 + 3)</code></li>
+                        <li><code>2 ** 3 + 4</code></li>
+                        <li><code>2 ** (3 + 4)</code></li>
+                    </ul>
+                    <p>Use <code>console.log()</code> para exibir cada resultado.</p>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv5&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    10 + 5 * 2 = 20<br>
+                    (10 + 5) * 2 = 30<br>
+                    20 / 4 + 3 = 8<br>
+                    20 / (4 + 3) = 2.857142857142857<br>
+                    2 ** 3 + 4 = 12<br>
+                    2 ** (3 + 4) = 128
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta5" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(5)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(5)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback5" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "10 + 5 * 2 = 20" - Correta</div><div class="resultado-item correct">✅ Linha 2: "(10 + 5) * 2 = 30" - Correta</div><div class="resultado-item correct">✅ Linha 3: "20 / 4 + 3 = 8" - Correta</div><div class="resultado-item correct">✅ Linha 4: "20 / (4 + 3) = 2.857142857142857" - Correta</div><div class="resultado-item correct">✅ Linha 5: "2 ** 3 + 4 = 12" - Correta</div><div class="resultado-item correct">✅ Linha 6: "2 ** (3 + 4) = 128" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                10 + 5 * 2 = 20
+(10 + 5) * 2 = 30
+20 / 4 + 3 = 8
+20 / (4 + 3) = 2.857142857142857
+2 ** 3 + 4 = 12
+2 ** (3 + 4) = 128
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÕES GERAIS -->
+            <div style="text-align: center; margin-top: 20px;" class="no-print">
+                <button class="btn" onclick="verificarTodas()">✅ Verificar todas</button>
+                <button class="btn btn-secondary" onclick="limparTodas()">🔄 Limpar todas</button>
+                <button class="btn btn-danger" onclick="recomecar()">🔁 Recomeçar</button>
+            </div>
+
+            <!-- RESULTADO GERAL -->
+            <div class="result-box show" id="resultadoGeral">
+                <h2>📊 Resultado Final</h2>
+                <div class="score" id="pontuacaoGeral">5 / 5</div>
+                <div id="feedbackGeral"><div class="resultado-item correct">✅ Atividade 1 - Correta</div><div class="resultado-item correct">✅ Atividade 2 - Correta</div><div class="resultado-item correct">✅ Atividade 3 - Correta</div><div class="resultado-item correct">✅ Atividade 4 - Correta</div><div class="resultado-item correct">✅ Atividade 5 - Correta</div></div>
+                <div style="margin-top: 15px;" class="no-print">
+                    <button class="btn btn-success" onclick="window.print()">🖨️ Imprimir Resultado (PDF)</button>
+                    <button class="btn btn-danger" onclick="recomecar()">🔁 Recomeçar</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <div class="footer no-print">
+            <p>🛠️ TEMA 3 - Atividades Práticas | Operadores em JavaScript</p>
+            <p>🎯 Pratique com OneCompiler e teste seus conhecimentos!</p>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    BOTÃO TOPO
+    ============================================================ -->
+    <button class="btn-top no-print" onclick="window.scrollTo({top: 0, behavior: &#39;smooth&#39;})">⬆️ Topo</button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // ABRIR ONECOMPILER
+        // ============================================================
+        function abrirOneCompiler(atividade) {
+            const codigos = {
+                atv1: `// ATIVIDADE 1: Operadores Aritméticos
+        let a = 15;
+        let b = 4;
+
+        console.log("Soma:", a + b);
+        console.log("Subtração:", a - b);
+        console.log("Multiplicação:", a * b);
+        console.log("Divisão:", a / b);
+        console.log("Resto:", a % b);
+        console.log("Potência:", a ** b);`,
+
+                atv2: `// ATIVIDADE 2: Operadores de Comparação
+        let x = 10;
+        let y = 5;
+        let z = "10";
+
+        console.log("x == y →", x == y);
+        console.log("x === z →", x === z);
+        console.log("x != y →", x != y);
+        console.log("x > y →", x > y);
+        console.log("x >= y →", x >= y);
+        console.log("x < y →", x < y);`,
+
+                atv3: `// ATIVIDADE 3: Operadores Lógicos
+        let a = true;
+        let b = false;
+        let c = true;
+
+        console.log("a && b →", a && b);
+        console.log("a && c →", a && c);
+        console.log("a || b →", a || b);
+        console.log("b || c →", b || c);
+        console.log("!a →", !a);
+        console.log("!b →", !b);`,
+
+                atv4: `// ATIVIDADE 4: Operador Ternário
+        let idade = 17;
+        let podeVotar = idade >= 16 ? "Pode votar" : "Não pode votar";
+        console.log(podeVotar);`,
+
+                atv5: `// ATIVIDADE 5: Precedência de Operadores
+        console.log("10 + 5 * 2 =", 10 + 5 * 2);
+        console.log("(10 + 5) * 2 =", (10 + 5) * 2);
+        console.log("20 / 4 + 3 =", 20 / 4 + 3);
+        console.log("20 / (4 + 3) =", 20 / (4 + 3));
+        console.log("2 ** 3 + 4 =", 2 ** 3 + 4);
+        console.log("2 ** (3 + 4) =", 2 ** (3 + 4));`
+            };
+
+            const url = 'https://onecompiler.com/javascript?code=' + encodeURIComponent(codigos[atividade]);
+            window.open(url, '_blank');
+        }
+
+        // ============================================================
+        // GABARITO DAS ATIVIDADES
+        // ============================================================
+        const gabarito = {
+            1: {
+                saidas: ['Soma: 19', 'Subtração: 11', 'Multiplicação: 60', 'Divisão: 3.75', 'Resto: 3', 'Potência: 50625'],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            },
+            2: {
+                saidas: ['x == y → false', 'x === z → false', 'x != y → true', 'x > y → true', 'x >= y → true',
+                    'x < y → false'
+                ],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            },
+            3: {
+                saidas: ['a && b → false', 'a && c → true', 'a || b → true', 'b || c → true', '!a → false', '!b → true'],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            },
+            4: {
+                saidas: ['Pode votar'],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            },
+            5: {
+                saidas: ['10 + 5 * 2 = 20', '(10 + 5) * 2 = 30', '20 / 4 + 3 = 8', '20 / (4 + 3) = 2.857142857142857',
+                    '2 ** 3 + 4 = 12', '2 ** (3 + 4) = 128'
+                ],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            }
+        };
+
+        // ============================================================
+        // VERIFICAR ATIVIDADE INDIVIDUAL
+        // ============================================================
+        function verificarAtividade(num) {
+            const textarea = document.getElementById('resposta' + num);
+            const feedback = document.getElementById('feedback' + num);
+            const resposta = textarea.value.trim();
+
+            if (resposta === '') {
+                feedback.innerHTML = '<div class="highlight-box orange">⚠️ Cole a saída do console antes de verificar!</div>';
+                return;
+            }
+
+            const gab = gabarito[num];
+            const linhas = resposta.split('\n').filter(line => line.trim() !== '');
+            const linhasNormalizadas = linhas.map(gab.normalize);
+            const esperadoNormalizado = gab.saidas.map(gab.normalize);
+
+            let corretas = 0;
+            let resultadoHTML = '';
+
+            for (let i = 0; i < esperadoNormalizado.length; i++) {
+                const linhaAtual = linhasNormalizadas[i] || '';
+                const isCorrect = linhaAtual === esperadoNormalizado[i];
+
+                if (isCorrect) {
+                    corretas++;
+                    resultadoHTML += `<div class="resultado-item correct">✅ Linha ${i+1}: "${linhas[i] || ''}" - Correta</div>`;
+                } else {
+                    resultadoHTML += `<div class="resultado-item wrong">❌ Linha ${i+1}: "${linhas[i] || ''}" - Incorreta (esperado: "${gab.saidas[i]}")</div>`;
+                }
+            }
+
+            if (linhas.length > esperadoNormalizado.length) {
+                for (let i = esperadoNormalizado.length; i < linhas.length; i++) {
+                    resultadoHTML +=
+                        `<div class="resultado-item wrong">⚠️ Linha ${i+1}: "${linhas[i]}" - Extra (não esperado)</div>`;
+                }
+            }
+
+            const total = Math.max(linhas.length, esperadoNormalizado.length);
+            const percentual = Math.round((corretas / esperadoNormalizado.length) * 100);
+
+            let status = '';
+            let cor = '';
+            if (percentual === 100 && linhas.length === esperadoNormalizado.length) {
+                status = '🎉 Perfeito! Todas as linhas estão corretas!';
+                cor = 'green';
+                textarea.className = 'correct';
+            } else if (percentual >= 50) {
+                status = `💪 Quase lá! Você acertou ${corretas} de ${esperadoNormalizado.length} linhas.`;
+                cor = 'blue';
+                textarea.className = '';
+            } else {
+                status = `📚 Continue praticando! Você acertou ${corretas} de ${esperadoNormalizado.length} linhas.`;
+                cor = 'orange';
+                textarea.className = 'wrong';
+            }
+
+            const sugestao = gab.saidas.join('\n');
+
+            feedback.innerHTML = `
+                    <div class="highlight-box ${cor}" style="margin-top: 8px;">
+                        <strong>${status}</strong>
+                        <div style="margin-top: 4px;">${resultadoHTML}</div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #1a1a2e; color: #6cffb0; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem;">
+                                ${sugestao}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            textarea.disabled = true;
+            textarea.classList.add('disabled');
+        }
+
+        // ============================================================
+        // VERIFICAR TODAS
+        // ============================================================
+        function verificarTodas() {
+            let total = 0;
+            let acertos = 0;
+            let feedbackHTML = '';
+
+            for (let i = 1; i <= 5; i++) {
+                const textarea = document.getElementById('resposta' + i);
+                const resposta = textarea.value.trim();
+
+                if (resposta === '') {
+                    feedbackHTML += `<div class="resultado-item wrong">❌ Atividade ${i} - Não respondida</div>`;
+                    continue;
+                }
+
+                total++;
+                const gab = gabarito[i];
+                const linhas = resposta.split('\n').filter(line => line.trim() !== '');
+                const linhasNormalizadas = linhas.map(gab.normalize);
+                const esperadoNormalizado = gab.saidas.map(gab.normalize);
+
+                let corretas = 0;
+                for (let j = 0; j < esperadoNormalizado.length; j++) {
+                    if (linhasNormalizadas[j] === esperadoNormalizado[j]) {
+                        corretas++;
+                    }
+                }
+
+                const percentual = Math.round((corretas / esperadoNormalizado.length) * 100);
+                if (percentual === 100 && linhas.length === esperadoNormalizado.length) {
+                    acertos++;
+                    feedbackHTML += `<div class="resultado-item correct">✅ Atividade ${i} - Correta</div>`;
+                } else {
+                    feedbackHTML += `<div class="resultado-item wrong">❌ Atividade ${i} - Incorreta (${corretas}/${esperadoNormalizado.length} linhas corretas)</div>`;
+                }
+
+                textarea.disabled = true;
+                textarea.classList.add('disabled');
+                if (percentual === 100 && linhas.length === esperadoNormalizado.length) {
+                    textarea.className = 'correct';
+                } else {
+                    textarea.className = 'wrong';
+                }
+            }
+
+            document.getElementById('pontuacaoGeral').textContent = acertos + ' / ' + total;
+            document.getElementById('feedbackGeral').innerHTML = feedbackHTML;
+            document.getElementById('resultadoGeral').classList.add('show');
+
+            document.getElementById('resultadoGeral').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // LIMPAR RESPOSTA INDIVIDUAL
+        // ============================================================
+        function limparResposta(num) {
+            const textarea = document.getElementById('resposta' + num);
+            const feedback = document.getElementById('feedback' + num);
+
+            textarea.value = '';
+            textarea.disabled = false;
+            textarea.className = '';
+            textarea.classList.remove('correct', 'wrong', 'disabled');
+            feedback.innerHTML = '';
+        }
+
+        // ============================================================
+        // LIMPAR TODAS
+        // ============================================================
+        function limparTodas() {
+            for (let i = 1; i <= 5; i++) {
+                limparResposta(i);
+            }
+            document.getElementById('resultadoGeral').classList.remove('show');
+        }
+
+        // ============================================================
+        // RECOMEÇAR
+        // ============================================================
+        function recomecar() {
+            if (confirm('🔁 Tem certeza que deseja recomeçar? Todas as respostas serão apagadas.')) {
+                limparTodas();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ============================================================
+        // PERMITE PASTAR NO TEXTAREA
+        // ============================================================
+        document.querySelectorAll('.campo-resposta textarea').forEach(textarea => {
+            textarea.addEventListener('paste', function(e) {
+                setTimeout(() => {
+                    this.value = this.value.trim();
+                }, 100);
+            });
+        });
+    </script>
+
+
+</body></html>
